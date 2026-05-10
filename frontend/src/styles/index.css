@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Simple app defaults */
+html,
+body {
+  height: 100%;
+}
