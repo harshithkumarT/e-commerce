@@ -38,9 +38,13 @@ export async function addToCart(userId, { productId, variantId, quantity }) {
 
   const unitPrice = new Prisma.Decimal(variant?.price ?? product.price);
 
-  const existing = await prisma.cartItem.findUnique({
-    where: { cartId_productId_variantId: { cartId: cart.id, productId, variantId: variantId ?? null } }
-  });
+  const existing = variantId
+    ? await prisma.cartItem.findUnique({
+        where: { cartId_productId_variantId: { cartId: cart.id, productId, variantId } }
+      })
+    : await prisma.cartItem.findFirst({
+        where: { cartId: cart.id, productId, variantId: null }
+      });
 
   if (existing) {
     const newQty = existing.quantity + quantity;

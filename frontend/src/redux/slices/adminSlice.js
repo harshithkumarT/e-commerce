@@ -36,6 +36,22 @@ export const adminDeleteProduct = createAsyncThunk('admin/deleteProduct', async 
   return id;
 });
 
+export const adminUploadImage = createAsyncThunk('admin/uploadImage', async ({ productId, file, alt, isPrimary }) => {
+  const formData = new FormData();
+  formData.append('image', file);
+  if (alt) formData.append('alt', alt);
+  if (isPrimary) formData.append('isPrimary', 'true');
+  const { data } = await api.post(`/products/${productId}/images`, formData, {
+    headers: { 'Content-Type': 'multipart/form-data' }
+  });
+  return data.image;
+});
+
+export const adminAddVariant = createAsyncThunk('admin/addVariant', async ({ productId, ...payload }) => {
+  const { data } = await api.post(`/products/${productId}/variants`, payload);
+  return data.variant;
+});
+
 const slice = createSlice({
   name: 'admin',
   initialState: { stats: null, users: null, orders: null, products: null, status: 'idle' },

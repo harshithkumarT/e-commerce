@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useNavigate, useLocation } from 'react-router-dom';
 import toast from 'react-hot-toast';
 
 import { fetchProductBySlug } from '../redux/slices/productsSlice.js';
@@ -13,6 +13,8 @@ import Loader from '../components/Loader.jsx';
 
 export default function ProductDetailsPage() {
   const { slug } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
   const dispatch = useDispatch();
   const { current, status } = useSelector((s) => s.products);
   const user = useSelector(selectAuthUser);
@@ -130,7 +132,11 @@ export default function ProductDetailsPage() {
               <button
                 type="button"
                 onClick={() => {
-                  if (!user) return toast.error('Login to add to cart');
+                  if (!user) {
+                    toast.error('Please log in to add to cart');
+                    navigate('/login', { state: { from: location.pathname } });
+                    return;
+                  }
                   dispatch(addToCart({ productId: current.id, variantId: variantId || null, quantity: qty }));
                 }}
                 className="flex-1 px-4 py-2 rounded-md bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-sm"

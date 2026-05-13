@@ -77,11 +77,47 @@ async function main() {
       categoryId: electronics.id
     },
     {
+      name: '4K Ultra HD TV',
+      description: 'Immersive viewing experience with stunning 4K clarity.',
+      price: '499.00',
+      compareAtPrice: '599.00',
+      stock: 12,
+      isFeatured: false,
+      categoryId: electronics.id
+    },
+    {
+      name: 'Bluetooth Speaker',
+      description: 'Portable, waterproof speaker with 12-hour battery life.',
+      price: '59.99',
+      compareAtPrice: null,
+      stock: 80,
+      isFeatured: true,
+      categoryId: electronics.id
+    },
+    {
       name: 'Minimalist Hoodie',
       description: 'Soft fleece hoodie, tailored fit, everyday comfort.',
       price: '49.99',
       compareAtPrice: null,
       stock: 60,
+      isFeatured: false,
+      categoryId: fashion.id
+    },
+    {
+      name: 'Classic White Sneakers',
+      description: 'Versatile and comfortable shoes for everyday wear.',
+      price: '75.00',
+      compareAtPrice: '90.00',
+      stock: 45,
+      isFeatured: true,
+      categoryId: fashion.id
+    },
+    {
+      name: 'Leather Messenger Bag',
+      description: 'Premium full-grain leather bag perfect for laptops.',
+      price: '120.00',
+      compareAtPrice: '150.00',
+      stock: 20,
       isFeatured: false,
       categoryId: fashion.id
     },
@@ -92,6 +128,15 @@ async function main() {
       compareAtPrice: '29.99',
       stock: 80,
       isFeatured: false,
+      categoryId: home.id
+    },
+    {
+      name: 'Air Purifier',
+      description: 'HEPA air purifier for large rooms. Removes 99.97% of particles.',
+      price: '199.99',
+      compareAtPrice: '249.99',
+      stock: 35,
+      isFeatured: true,
       categoryId: home.id
     }
   ];
